@@ -1,0 +1,92 @@
+/* src/styles/global.css */
+
+/*1. Design System Tokens (The Micro1 Palette) */
+:root {
+  --bg-main: #020713;         /* Pure deep space dark background */
+  --bg-card: #090d16;         /* Slightly lighter card widgets */
+  --border-color: #1f2937;    /* Crisp, clean dark borders */
+  --accent-neon: #34d399;     /* Signature Emerald Green accent */
+  --accent-neon-dim: #10b981; /* Darker emerald for hover states */
+  --text-main: #ffffff;       /* Sharp white headings */
+  --text-muted: #9ca3af;      /* Muted gray for body text */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* 2. Global Resets */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* 3. Utility Layout Grid (Split Screen Design) */
+.dashboard-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+}
+
+@media (min-width: 1024px) {
+  .dashboard-container {
+    grid-template-columns: 400px 1fr; /* Fixed left profile panel, scrolling right feed */
+  }
+}
+
+/* 4. Core Micro1 Component Layout Styling */
+.panel-left {
+  background-color: var(--bg-main);
+  border-bottom: 1px solid var(--border-color);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (min-width: 1024px) {
+  .panel-left {
+    position: fixed;
+    width: 400px;
+    height: 100vh;
+    border-bottom: none;
+    border-right: 1px solid var(--border-color);
+  }
+}
+
+.panel-right {
+  padding: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .panel-right {
+    margin-left: 400px; /* Offset the width of the fixed left panel */
+  }
+}
+
+/* UI Widget Styling Cards */
+.card-widget {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  background-color: rgba(52, 211, 153, 0.1);
+  color: var(--accent-neon);
+  border: 1px solid rgba(52, 211, 153, 0.2);
+}
