@@ -1,11 +1,10 @@
 
 import './styles/global.css'; // Import our global style layers
-import { projectsData, skillsData } from './data/project.ts';
-import type { Project, SkillCategory } from './types/index.ts';
+import { projectsData, skillsData } from './data/project';
+import type { Project, SkillCategory } from './types';
 
-/**
- * Creates the HTML structure for a single project instance card
- */
+// Creates the HTML structure for a single project instance card
+
 function createProjectCard(project: Project): string {
   // Build the tech badges list cleanly
   const techBadges = project.techStack
